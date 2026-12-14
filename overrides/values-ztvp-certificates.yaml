@@ -6,11 +6,13 @@
 # 2. Uncomment and update additionalCertificates below
 # 3. Trigger ArgoCD sync
 
-# Distribute the CA bundle to qtodo and the supply-chain chart's namespace
-# (pipeline), so the Quay robot provisioner can mount it
+# Distribute the CA bundle to the supply-chain chart's namespace
+# (pipeline), so the Quay robot provisioner can mount it.
+# qtodo is disabled in values-hub.yaml on this branch; add it back here
+# if you re-enable it.
 distribution:
   targetNamespaces:
-    - qtodo
+    # - qtodo
     - pipeline
 
 # Additional CA certificates (uncomment and configure as needed)
@@ -32,8 +34,10 @@ distribution:
 # will be automatically restarted when certificates are updated
 rollout:
   enabled: true
-  namespaces:
-    - qtodo
+  # Empty while qtodo is disabled: each entry creates a RoleBinding in
+  # that namespace, and the sync fails if the namespace does not exist.
+  namespaces: []
+  #   - qtodo
   strategy: labeled
   labelSelector:
     ztvp.io/uses-certificates: "true"
