@@ -8,9 +8,11 @@
 
 # Distribute the CA bundle to the supply-chain chart's namespace
 # (pipeline), so the Quay robot provisioner can mount it.
-# qtodo is disabled in values-hub.yaml on this branch; add it back here
-# if you re-enable it.
+# Disabled on this branch: qtodo is off in values-hub.yaml and pipeline
+# does not exist, and the ACM policy is NonCompliant when no target
+# namespace exists. Re-enable and list an existing namespace to use it.
 distribution:
+  enabled: false
   targetNamespaces:
     # - qtodo
     - pipeline
