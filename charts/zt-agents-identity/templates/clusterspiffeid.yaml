@@ -1,0 +1,18 @@
+# One SVID per sandbox pod, keyed on the openshell.ai/sandbox-id
+# annotation the OpenShell Kubernetes driver sets. ZTVP's default
+# (ns/<ns>/sa/<sa>, fallback) would give every sandbox the same ID and
+# break the per-sandbox audience binding. Scoped to the sandbox
+# namespace only.
+apiVersion: spire.spiffe.io/v1alpha1
+kind: ClusterSPIFFEID
+metadata:
+  name: zt-agents-sandboxes
+spec:
+  className: {{ .Values.spiffe.className }}
+  spiffeIDTemplate: 'spiffe://{{ "{{" }} .TrustDomain {{ "}}" }}/openshell/sandbox/{{ "{{" }} index .PodMeta.Annotations "openshell.ai/sandbox-id" {{ "}}" }}'
+  namespaceSelector:
+    matchLabels:
+      kubernetes.io/metadata.name: {{ .Values.spiffe.sandboxNamespace }}
+  podSelector:
+    matchLabels:
+      openshell.ai/managed-by: openshell

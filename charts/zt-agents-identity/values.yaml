@@ -1,0 +1,22 @@
+global:
+  # apps.<cluster domain>; also the ZTWIM trust domain.
+  localClusterDomain: apps.example.com
+
+keycloak:
+  # Keycloak CR managed by rh-keycloak in the same namespace.
+  crName: keycloak
+  realm: zt
+
+# Demo user passwords: Vault -> ESO -> Secret -> realm-import placeholders.
+users:
+  - alice
+  - bob
+  - carol
+secret:
+  name: zt-agents-users
+  storeName: vault-backend
+  vaultKey: secret/data/hub/infra/zt-agents/zt-agents-users
+
+spiffe:
+  className: zero-trust-workload-identity-manager-spire
+  sandboxNamespace: zt2-sandboxes

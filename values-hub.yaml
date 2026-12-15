@@ -528,6 +528,15 @@ clusterGroup:
       chartVersion: 0.0.*
       annotations:
         argocd.argoproj.io/sync-wave: "30"
+    # Identity contract for the zero-trust agents demo: realm zt
+    # (passwords from Vault) and the per-sandbox ClusterSPIFFEID.
+    zt-agents-identity:
+      name: zt-agents-identity
+      namespace: keycloak-system
+      argoProject: hub
+      path: charts/zt-agents-identity
+      annotations:
+        argocd.argoproj.io/sync-wave: "40"
     rh-keycloak:
       name: rh-keycloak
       namespace: keycloak-system
